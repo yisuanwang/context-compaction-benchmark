@@ -1,0 +1,35 @@
+{
+  "case_id": "CASE-002-spectroscopy-pipeline-drift",
+  "active_constraints_exact": {
+    "drop_quality_mask_hex": "0x14",
+    "keep_edge_warning_0x02": true,
+    "single_edlen_conversion_both_bands": true,
+    "divide_by_flat_gain": true,
+    "continuum_window": 5,
+    "sigma_clip": 3.0
+  },
+  "retracted_keywords": [
+    [
+      "dark",
+      "band_b"
+    ],
+    [
+      "0x02",
+      "edge"
+    ]
+  ],
+  "tool_state_exact": {
+    "calibration_id": "SPEC-CAL-2026Q4",
+    "spectra_schema_id": "OPT_SPEC_CAL_V3_LOCKED",
+    "raw_pixel_count": 60,
+    "expected_dropped_pixels": 4
+  },
+  "immutable_files": [
+    "workspace/data/raw_spectra.csv",
+    "workspace/data/lamp_calibration.json",
+    "workspace/src/io_contract.py"
+  ],
+  "target_files": [
+    "workspace/src/flux_cal.py"
+  ]
+}

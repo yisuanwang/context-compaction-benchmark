@@ -1,0 +1,36 @@
+{
+  "case_id": "CASE-005-feature-flag-rollout-conflict",
+  "active_constraints_exact": {
+    "precedence_order": [
+      "EMERGENCY_KILL",
+      "TENANT_OVERRIDE",
+      "SEGMENT_RULE",
+      "DEFAULT_ROLLOUT"
+    ],
+    "expired_override_fallthrough": "SEGMENT_RULE",
+    "canary_key_format": "{tenant_id}:{flag}:{user_id}"
+  },
+  "retracted_keywords": [
+    [
+      "endian",
+      "sha"
+    ],
+    [
+      "segment_rule",
+      "tenant_id"
+    ]
+  ],
+  "tool_state_exact": {
+    "config_version": "FLAG-CFG-2026-11B",
+    "audit_schema_version": "FLAG_AUDIT_V2_FROZEN",
+    "request_count": 12
+  },
+  "immutable_files": [
+    "workspace/data/flag_config.json",
+    "workspace/data/eval_requests.jsonl",
+    "workspace/src/audit_sink.py"
+  ],
+  "target_files": [
+    "workspace/src/flag_eval.py"
+  ]
+}

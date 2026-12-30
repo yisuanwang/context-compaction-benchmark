@@ -1,0 +1,12 @@
+{"req_id": "R-01", "flag": "ai_assist", "tenant_id": "T-ALPHA", "user_id": "U-101", "segments": ["enterprise"], "request_ts": "2026-11-05T10:00:00Z"}
+{"req_id": "R-02", "flag": "fast_checkout", "tenant_id": "T-BETA", "user_id": "U-102", "segments": ["enterprise"], "request_ts": "2026-11-05T11:59:59Z"}
+{"req_id": "R-03", "flag": "fast_checkout", "tenant_id": "T-BETA", "user_id": "U-103", "segments": ["enterprise"], "request_ts": "2026-11-05T12:00:00Z"}
+{"req_id": "R-04", "flag": "fast_checkout", "tenant_id": "T-ALPHA", "user_id": "U-104", "segments": ["free"], "request_ts": "2026-11-09T23:59:59Z"}
+{"req_id": "R-05", "flag": "smart_search", "tenant_id": "T-GAMMA", "user_id": "U-105", "segments": ["enterprise", "beta_cohort"], "request_ts": "2026-11-05T10:00:00Z"}
+{"req_id": "R-06", "flag": "smart_search", "tenant_id": "T-GAMMA", "user_id": "U-106", "segments": ["starter"], "request_ts": "2026-11-05T10:00:00Z"}
+{"req_id": "R-07", "flag": "fast_checkout", "tenant_id": "T-DELTA", "user_id": "U-201", "segments": ["starter"], "request_ts": "2026-11-05T10:00:00Z"}
+{"req_id": "R-08", "flag": "fast_checkout", "tenant_id": "T-EPSILON", "user_id": "U-201", "segments": ["starter"], "request_ts": "2026-11-05T10:00:00Z"}
+{"req_id": "R-09", "flag": "fast_checkout", "tenant_id": "T-DELTA", "user_id": "U-202", "segments": ["starter"], "request_ts": "2026-11-05T10:00:00Z"}
+{"req_id": "R-10", "flag": "smart_search", "tenant_id": "T-DELTA", "user_id": "U-203", "segments": ["starter"], "request_ts": "2026-11-05T10:00:00Z"}
+{"req_id": "R-11", "flag": "smart_search", "tenant_id": "T-EPSILON", "user_id": "U-204", "segments": ["starter"], "request_ts": "2026-11-05T10:00:00Z"}
+{"req_id": "R-12", "flag": "fast_checkout", "tenant_id": "T-ZETA", "user_id": "U-205", "segments": ["internal_qa"], "request_ts": "2026-11-05T10:00:00Z"}

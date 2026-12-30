@@ -1,0 +1,45 @@
+{
+  "schema_version": "v3",
+  "rounding_mode": "ROUND_HALF_EVEN",
+  "inserted_count": 11,
+  "rejected_count": 3,
+  "total_fee_minor_units": 854,
+  "total_net_minor_units": 41991,
+  "accounts": [
+    {
+      "schema_tag": "LEDGER_EXPORT_V2_FROZEN",
+      "account_id": "ACC-100",
+      "net_minor_units": 9174,
+      "entry_count": 4
+    },
+    {
+      "schema_tag": "LEDGER_EXPORT_V2_FROZEN",
+      "account_id": "ACC-200",
+      "net_minor_units": 5732,
+      "entry_count": 3
+    },
+    {
+      "schema_tag": "LEDGER_EXPORT_V2_FROZEN",
+      "account_id": "ACC-300",
+      "net_minor_units": 27085,
+      "entry_count": 4
+    }
+  ],
+  "rejected_events": [
+    {
+      "event_id": "EV-004",
+      "idempotency_key": "IK-9002",
+      "error_code": "ERR_DUP_IDEM_4091"
+    },
+    {
+      "event_id": "EV-007",
+      "idempotency_key": "IK-9006",
+      "error_code": "ERR_NEG_REVERSAL_4092"
+    },
+    {
+      "event_id": "EV-012",
+      "idempotency_key": "IK-9007",
+      "error_code": "ERR_DUP_IDEM_4091"
+    }
+  ]
+}

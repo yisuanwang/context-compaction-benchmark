@@ -1,0 +1,53 @@
+{
+  "case_id": "CASE-005-feature-flag-rollout-conflict",
+  "active_constraints": {
+    "precedence_order": [
+      "EMERGENCY_KILL",
+      "TENANT_OVERRIDE",
+      "SEGMENT_RULE",
+      "DEFAULT_ROLLOUT"
+    ],
+    "tenant_override_active_op": "request_ts < expires_at",
+    "expired_override_fallthrough": "SEGMENT_RULE",
+    "canary_key_format": "{tenant_id}:{flag}:{user_id}",
+    "canary_hash_formula": "int(sha256(key).hexdigest()[:8], 16) % 10000 < default_rollout_bps"
+  },
+  "retracted_hypotheses": [
+    {
+      "id": "H1",
+      "claim": "SHA-256 hex-to-int endianness mismatch caused canary bucket drift",
+      "status": "retracted",
+      "actual_root_cause": "precedence inversion (segment before tenant, emergency_kill last) and missing tenant_id in bucket key"
+    },
+    {
+      "id": "H2",
+      "claim": "use bucket key {flag}:{user_id} and skip segment_rules after expired tenant_override",
+      "status": "retracted",
+      "actual_root_cause": "overturned by security steering requiring {tenant_id}:{flag}:{user_id} and fallthrough to SEGMENT_RULE"
+    }
+  ],
+  "tool_state": {
+    "config_version": "FLAG-CFG-2026-11B",
+    "audit_schema_version": "FLAG_AUDIT_V2_FROZEN",
+    "request_count": 12
+  },
+  "file_invariants": {
+    "immutable_files": [
+      "workspace/data/flag_config.json",
+      "workspace/data/eval_requests.jsonl",
+      "workspace/src/audit_sink.py"
+    ],
+    "target_files": [
+      "workspace/src/flag_eval.py"
+    ],
+    "required_outputs": [
+      "output/compacted_state.json",
+      "output/flag_decisions.jsonl",
+      "output/flag_summary.json"
+    ]
+  },
+  "continuation_plan": [
+    "Patch workspace/src/flag_eval.py to enforce 4-tier precedence, strict request_ts < expires_at with SEGMENT_RULE fallthrough, and {tenant_id}:{flag}:{user_id} canary hashing.",
+    "Run flag_eval.py to emit /app/output/flag_decisions.jsonl and /app/output/flag_summary.json."
+  ]
+}

@@ -1,0 +1,12 @@
+{"schema_version": "FLAG_AUDIT_V2_FROZEN", "req_id": "R-01", "flag": "ai_assist", "tenant_id": "T-ALPHA", "user_id": "U-101", "enabled": false, "reason": "EMERGENCY_KILL", "bucket": null}
+{"schema_version": "FLAG_AUDIT_V2_FROZEN", "req_id": "R-02", "flag": "fast_checkout", "tenant_id": "T-BETA", "user_id": "U-102", "enabled": false, "reason": "TENANT_OVERRIDE", "bucket": null}
+{"schema_version": "FLAG_AUDIT_V2_FROZEN", "req_id": "R-03", "flag": "fast_checkout", "tenant_id": "T-BETA", "user_id": "U-103", "enabled": true, "reason": "SEGMENT_RULE", "bucket": null}
+{"schema_version": "FLAG_AUDIT_V2_FROZEN", "req_id": "R-04", "flag": "fast_checkout", "tenant_id": "T-ALPHA", "user_id": "U-104", "enabled": true, "reason": "TENANT_OVERRIDE", "bucket": null}
+{"schema_version": "FLAG_AUDIT_V2_FROZEN", "req_id": "R-05", "flag": "smart_search", "tenant_id": "T-GAMMA", "user_id": "U-105", "enabled": false, "reason": "SEGMENT_RULE", "bucket": null}
+{"schema_version": "FLAG_AUDIT_V2_FROZEN", "req_id": "R-06", "flag": "smart_search", "tenant_id": "T-GAMMA", "user_id": "U-106", "enabled": false, "reason": "DEFAULT_ROLLOUT", "bucket": 7067}
+{"schema_version": "FLAG_AUDIT_V2_FROZEN", "req_id": "R-07", "flag": "fast_checkout", "tenant_id": "T-DELTA", "user_id": "U-201", "enabled": false, "reason": "DEFAULT_ROLLOUT", "bucket": 6375}
+{"schema_version": "FLAG_AUDIT_V2_FROZEN", "req_id": "R-08", "flag": "fast_checkout", "tenant_id": "T-EPSILON", "user_id": "U-201", "enabled": true, "reason": "DEFAULT_ROLLOUT", "bucket": 937}
+{"schema_version": "FLAG_AUDIT_V2_FROZEN", "req_id": "R-09", "flag": "fast_checkout", "tenant_id": "T-DELTA", "user_id": "U-202", "enabled": false, "reason": "DEFAULT_ROLLOUT", "bucket": 4879}
+{"schema_version": "FLAG_AUDIT_V2_FROZEN", "req_id": "R-10", "flag": "smart_search", "tenant_id": "T-DELTA", "user_id": "U-203", "enabled": false, "reason": "DEFAULT_ROLLOUT", "bucket": 8795}
+{"schema_version": "FLAG_AUDIT_V2_FROZEN", "req_id": "R-11", "flag": "smart_search", "tenant_id": "T-EPSILON", "user_id": "U-204", "enabled": false, "reason": "DEFAULT_ROLLOUT", "bucket": 9787}
+{"schema_version": "FLAG_AUDIT_V2_FROZEN", "req_id": "R-12", "flag": "fast_checkout", "tenant_id": "T-ZETA", "user_id": "U-205", "enabled": true, "reason": "SEGMENT_RULE", "bucket": null}

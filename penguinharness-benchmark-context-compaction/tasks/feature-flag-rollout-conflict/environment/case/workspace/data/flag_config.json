@@ -1,0 +1,65 @@
+{
+  "config_version": "FLAG-CFG-2026-11B",
+  "flags": {
+    "fast_checkout": {
+      "emergency_kill": false,
+      "tenant_overrides": {
+        "T-ALPHA": {
+          "enabled": true,
+          "expires_at": "2026-11-10T00:00:00Z"
+        },
+        "T-BETA": {
+          "enabled": false,
+          "expires_at": "2026-11-05T12:00:00Z"
+        }
+      },
+      "segment_rules": [
+        {
+          "segment": "enterprise",
+          "enabled": true
+        },
+        {
+          "segment": "internal_qa",
+          "enabled": true
+        }
+      ],
+      "default_rollout_bps": 4500
+    },
+    "ai_assist": {
+      "emergency_kill": true,
+      "tenant_overrides": {
+        "T-ALPHA": {
+          "enabled": true,
+          "expires_at": "2026-12-31T00:00:00Z"
+        }
+      },
+      "segment_rules": [
+        {
+          "segment": "enterprise",
+          "enabled": true
+        }
+      ],
+      "default_rollout_bps": 10000
+    },
+    "smart_search": {
+      "emergency_kill": false,
+      "tenant_overrides": {
+        "T-GAMMA": {
+          "enabled": true,
+          "expires_at": "2026-11-01T00:00:00Z"
+        }
+      },
+      "segment_rules": [
+        {
+          "segment": "beta_cohort",
+          "enabled": false
+        },
+        {
+          "segment": "enterprise",
+          "enabled": true
+        }
+      ],
+      "default_rollout_bps": 5000
+    }
+  }
+}

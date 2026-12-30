@@ -1,0 +1,17 @@
+job_name: context-compaction-train
+jobs_dir: jobs
+n_attempts: 1
+n_concurrent_trials: 1
+quiet: false
+retry:
+  max_retries: 0
+environment:
+  type: docker
+  force_build: false
+  delete: true
+datasets:
+  - path: penguinharness-benchmark-context-compaction/tasks
+    task_names:
+      - ledger-migration-recovery
+      - spectroscopy-pipeline-drift
+      - async-queue-deadlock-triage

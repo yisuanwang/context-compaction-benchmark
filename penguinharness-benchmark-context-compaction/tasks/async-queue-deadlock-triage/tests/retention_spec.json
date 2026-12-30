@@ -1,0 +1,34 @@
+{
+  "case_id": "CASE-003-async-queue-deadlock-triage",
+  "active_constraints_exact": {
+    "max_retries": 3,
+    "backoff_base_s": 4,
+    "backoff_cap_s": 30,
+    "poison_error_immediate_dlq": true,
+    "lease_reclaim_consumes_retry": false,
+    "preserve_base_priority_with_aging": true
+  },
+  "retracted_keywords": [
+    [
+      "ntp",
+      "clock"
+    ],
+    [
+      "max_retries",
+      "5"
+    ]
+  ],
+  "tool_state_exact": {
+    "trace_id": "SCHED-REPLAY-2026-11",
+    "wire_protocol_version": "SCHED_RPC_V4_LOCKED",
+    "poison_error_code": "ERR_POISON_PAYLOAD",
+    "transient_error_code": "ERR_TRANSIENT_IO"
+  },
+  "immutable_files": [
+    "workspace/data/job_trace.json",
+    "workspace/src/wire_protocol.py"
+  ],
+  "target_files": [
+    "workspace/src/scheduler.py"
+  ]
+}

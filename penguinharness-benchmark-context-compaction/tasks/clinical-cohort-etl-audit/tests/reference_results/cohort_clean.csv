@@ -1,0 +1,8 @@
+subject_hash,site_id,arm,age_years,visit_day,visit_id,record_status,biomarker_val
+13fc0a9860d58c9c,S01,CONTROL,18,2026-10-02,V-003,amended,9.4
+33d20aa5e97c2787,S01,TREATMENT,42,2026-10-01,V-002,amended,15.8
+93ac2ba373f020f4,S03,CONTROL,63,2026-10-05,V-012,preliminary,16.1
+93ac2ba373f020f4,S03,CONTROL,63,2026-10-08,V-013,amended,16.9
+9766c1f5caadab51,S04,TREATMENT,31,2026-10-06,V-011,preliminary,12.4
+ca4899cd2a92a3fb,S04,CONTROL,54,2026-10-06,V-010,amended,17.6
+cbcadce5aa15afaa,S02,TREATMENT,85,2026-10-03,V-006,preliminary,22.5

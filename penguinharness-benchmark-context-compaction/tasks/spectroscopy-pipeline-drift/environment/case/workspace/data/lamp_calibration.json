@@ -1,0 +1,10 @@
+{
+  "calibration_id": "SPEC-CAL-2026Q4",
+  "edlen_refractive_scale": 1.00027717,
+  "flux_scale_erg": 1.25e-16,
+  "exposure_time_s": 120.0,
+  "band_offsets_nm": {
+    "band_A": 0.012,
+    "band_B": -0.018
+  }
+}

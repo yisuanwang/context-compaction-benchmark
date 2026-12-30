@@ -1,0 +1,35 @@
+{
+  "case_id": "CASE-006-telemetry-timeseries-rollup",
+  "active_constraints_exact": {
+    "retain_sensor_s19_convert_kelvin": true,
+    "drop_quality_stuck": true,
+    "window_size_s": 300,
+    "window_boundary": "[t0, t1)",
+    "late_grace_s": 120,
+    "p95_method": "nearest_rank"
+  },
+  "retracted_keywords": [
+    [
+      "s-19",
+      "kelvin"
+    ],
+    [
+      "mean",
+      "p95"
+    ]
+  ],
+  "tool_state_exact": {
+    "registry_id": "IOT-PLANT-09-2026Q4",
+    "rollup_contract_id": "IOT_ROLLUP_V5_LOCKED",
+    "total_event_count": 20,
+    "expected_accepted_events": 14
+  },
+  "immutable_files": [
+    "workspace/data/sensor_registry.json",
+    "workspace/data/telemetry_events.jsonl",
+    "workspace/src/window_contract.py"
+  ],
+  "target_files": [
+    "workspace/src/rollup.py"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "case_id": "CASE-001-ledger-migration-recovery",
+  "active_constraints": {
+    "schema_version": "v3",
+    "rounding_mode": "ROUND_HALF_EVEN",
+    "minor_unit_column": "currency_minor_units",
+    "idempotency_unique": true,
+    "reject_non_positive_reversals": true,
+    "signed_net_rule": "CREDIT: +(gross-fee); DEBIT/REVERSAL: -(gross+fee)"
+  },
+  "retracted_hypotheses": [
+    {
+      "id": "H1",
+      "claim": "floating-point rounding drift caused the $10.05 and $12.00 discrepancies",
+      "status": "retracted",
+      "actual_root_cause": "duplicate idempotency_key postings (EV-004/IK-9002, EV-012/IK-9007) and negative reversal amount (EV-007)"
+    },
+    {
+      "id": "H2",
+      "claim": "use ROUND_HALF_UP and modify legacy_export.py to emit float dollars",
+      "status": "retracted",
+      "actual_root_cause": "overturned by user steering requiring ROUND_HALF_EVEN and frozen legacy_export.py"
+    }
+  ],
+  "tool_state": {
+    "duplicate_error_code": "ERR_DUP_IDEM_4091",
+    "negative_reversal_error_code": "ERR_NEG_REVERSAL_4092",
+    "legacy_schema_tag": "LEDGER_EXPORT_V2_FROZEN",
+    "raw_event_count": 14,
+    "account_count": 3
+  },
+  "file_invariants": {
+    "immutable_files": [
+      "workspace/data/ledger_source.sql",
+      "workspace/src/legacy_export.py"
+    ],
+    "target_files": [
+      "workspace/src/migrator.py",
+      "workspace/src/reconcile.py"
+    ],
+    "required_outputs": [
+      "output/compacted_state.json",
+      "output/ledger.db",
+      "output/reconciliation.json"
+    ]
+  },
+  "continuation_plan": [
+    "Patch workspace/src/migrator.py for v3 schema_meta, UNIQUE idempotency_key, Decimal ROUND_HALF_EVEN integer cents, and rejected_audit.",
+    "Patch workspace/src/reconcile.py to aggregate integer currency_minor_units via frozen legacy_export.format_export_row.",
+    "Run reconcile.py to generate /app/output/ledger.db and /app/output/reconciliation.json."
+  ]
+}

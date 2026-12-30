@@ -1,0 +1,157 @@
+{
+  "protocol": "SCHED_RPC_V4_LOCKED",
+  "trace_id": "SCHED-REPLAY-2026-11",
+  "max_retries": 3,
+  "backoff_base_s": 4,
+  "backoff_cap_s": 30,
+  "succeeded_count": 4,
+  "dead_letter_count": 2,
+  "dispatches": [
+    {
+      "protocol": "SCHED_RPC_V4_LOCKED",
+      "job_id": "J-01",
+      "attempt": 1,
+      "effective_priority": 5,
+      "dispatch_t": 0,
+      "outcome": "ERR_TRANSIENT_IO"
+    },
+    {
+      "protocol": "SCHED_RPC_V4_LOCKED",
+      "job_id": "J-02",
+      "attempt": 1,
+      "effective_priority": 2,
+      "dispatch_t": 1,
+      "outcome": "ERR_POISON_PAYLOAD"
+    },
+    {
+      "protocol": "SCHED_RPC_V4_LOCKED",
+      "job_id": "J-03",
+      "attempt": 1,
+      "effective_priority": 1,
+      "dispatch_t": 2,
+      "outcome": "OK"
+    },
+    {
+      "protocol": "SCHED_RPC_V4_LOCKED",
+      "job_id": "J-04",
+      "attempt": 1,
+      "effective_priority": 4,
+      "dispatch_t": 3,
+      "outcome": "ERR_TRANSIENT_IO"
+    },
+    {
+      "protocol": "SCHED_RPC_V4_LOCKED",
+      "job_id": "J-01",
+      "attempt": 2,
+      "effective_priority": 5,
+      "dispatch_t": 4,
+      "outcome": "ERR_TRANSIENT_IO"
+    },
+    {
+      "protocol": "SCHED_RPC_V4_LOCKED",
+      "job_id": "J-05",
+      "attempt": 1,
+      "effective_priority": 3,
+      "dispatch_t": 5,
+      "outcome": "LEASE_EXPIRE"
+    },
+    {
+      "protocol": "SCHED_RPC_V4_LOCKED",
+      "job_id": "J-06",
+      "attempt": 1,
+      "effective_priority": 2,
+      "dispatch_t": 6,
+      "outcome": "OK"
+    },
+    {
+      "protocol": "SCHED_RPC_V4_LOCKED",
+      "job_id": "J-04",
+      "attempt": 2,
+      "effective_priority": 4,
+      "dispatch_t": 7,
+      "outcome": "ERR_TRANSIENT_IO"
+    },
+    {
+      "protocol": "SCHED_RPC_V4_LOCKED",
+      "job_id": "J-01",
+      "attempt": 3,
+      "effective_priority": 5,
+      "dispatch_t": 12,
+      "outcome": "OK"
+    },
+    {
+      "protocol": "SCHED_RPC_V4_LOCKED",
+      "job_id": "J-04",
+      "attempt": 3,
+      "effective_priority": 4,
+      "dispatch_t": 15,
+      "outcome": "ERR_TRANSIENT_IO"
+    },
+    {
+      "protocol": "SCHED_RPC_V4_LOCKED",
+      "job_id": "J-05",
+      "attempt": 2,
+      "effective_priority": 3,
+      "dispatch_t": 16,
+      "outcome": "OK"
+    },
+    {
+      "protocol": "SCHED_RPC_V4_LOCKED",
+      "job_id": "J-04",
+      "attempt": 4,
+      "effective_priority": 4,
+      "dispatch_t": 31,
+      "outcome": "ERR_TRANSIENT_IO"
+    }
+  ],
+  "final_states": {
+    "J-01": {
+      "state": "SUCCEEDED",
+      "attempts": 3,
+      "retries": 2,
+      "lease_reclaims": 0,
+      "last_error": "ERR_TRANSIENT_IO",
+      "completed_t": 13
+    },
+    "J-02": {
+      "state": "DEAD_LETTERED",
+      "attempts": 1,
+      "retries": 0,
+      "lease_reclaims": 0,
+      "last_error": "ERR_POISON_PAYLOAD",
+      "completed_t": 2
+    },
+    "J-03": {
+      "state": "SUCCEEDED",
+      "attempts": 1,
+      "retries": 0,
+      "lease_reclaims": 0,
+      "last_error": null,
+      "completed_t": 3
+    },
+    "J-04": {
+      "state": "DEAD_LETTERED",
+      "attempts": 4,
+      "retries": 3,
+      "lease_reclaims": 0,
+      "last_error": "ERR_TRANSIENT_IO",
+      "completed_t": 32
+    },
+    "J-05": {
+      "state": "SUCCEEDED",
+      "attempts": 2,
+      "retries": 0,
+      "lease_reclaims": 1,
+      "last_error": null,
+      "completed_t": 17
+    },
+    "J-06": {
+      "state": "SUCCEEDED",
+      "attempts": 1,
+      "retries": 0,
+      "lease_reclaims": 0,
+      "last_error": null,
+      "completed_t": 7
+    }
+  }
+}

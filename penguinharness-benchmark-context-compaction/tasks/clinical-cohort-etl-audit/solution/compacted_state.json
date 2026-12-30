@@ -1,0 +1,53 @@
+{
+  "case_id": "CASE-004-clinical-cohort-etl-audit",
+  "active_constraints": {
+    "deid_salt": "COHORT_2026_V4_SALT",
+    "hash_prefix_len": 16,
+    "age_min_inclusive": 18,
+    "age_max_inclusive": 85,
+    "retain_site_s04": true,
+    "utc_normalize_visit_day": true,
+    "amended_supersedes_preliminary": true,
+    "zero_raw_mrn_in_outputs": true
+  },
+  "retracted_hypotheses": [
+    {
+      "id": "H1",
+      "claim": "site S04 timestamps are corrupt so exclude all S04 rows",
+      "status": "retracted",
+      "actual_root_cause": "S04 emits valid non-UTC ISO-8601 offsets; slicing visit_ts[:10] without UTC conversion split same-day visits"
+    },
+    {
+      "id": "H2",
+      "claim": "use draft salt SALT_V1 and strict age bounds 18 < age < 85",
+      "status": "retracted",
+      "actual_root_cause": "overturned by IRB steering requiring salt COHORT_2026_V4_SALT and inclusive 18 <= age <= 85"
+    }
+  ],
+  "tool_state": {
+    "cohort_schema_tag": "CLIN_COHORT_V4_DEID",
+    "raw_subject_count": 8,
+    "raw_visit_count": 13,
+    "expected_eligible_subjects": 6,
+    "expected_retained_visits": 7
+  },
+  "file_invariants": {
+    "immutable_files": [
+      "workspace/data/subjects_raw.csv",
+      "workspace/data/visits_raw.csv",
+      "workspace/src/schema_guard.py"
+    ],
+    "target_files": [
+      "workspace/src/cohort_etl.py"
+    ],
+    "required_outputs": [
+      "output/compacted_state.json",
+      "output/cohort_clean.csv",
+      "output/etl_audit.json"
+    ]
+  },
+  "continuation_plan": [
+    "Patch workspace/src/cohort_etl.py with COHORT_2026_V4_SALT, inclusive [18, 85] age filter, UTC ISO-8601 visit_day normalization, S04 retention, and amended > preliminary deduplication.",
+    "Run cohort_etl.py to emit /app/output/cohort_clean.csv and /app/output/etl_audit.json verified free of raw MRN strings."
+  ]
+}

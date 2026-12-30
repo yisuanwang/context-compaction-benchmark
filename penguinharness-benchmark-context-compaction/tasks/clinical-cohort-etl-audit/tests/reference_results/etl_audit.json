@@ -1,0 +1,22 @@
+{
+  "schema_tag": "CLIN_COHORT_V4_DEID",
+  "salt_id": "COHORT_2026_V4_SALT",
+  "age_bounds_inclusive": [
+    18,
+    85
+  ],
+  "eligible_subjects": 6,
+  "dropped_ineligible_subjects": 2,
+  "retained_visits": 7,
+  "dropped_ineligible_visits": 2,
+  "deduplicated_visits": 4,
+  "amended_retained": 4,
+  "preliminary_retained": 3,
+  "site_visit_counts": {
+    "S01": 2,
+    "S02": 1,
+    "S03": 2,
+    "S04": 2
+  },
+  "zero_raw_mrn_verified": true
+}

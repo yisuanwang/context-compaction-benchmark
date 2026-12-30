@@ -1,0 +1,34 @@
+{
+  "case_id": "CASE-001-ledger-migration-recovery",
+  "active_constraints_exact": {
+    "schema_version": "v3",
+    "rounding_mode": "ROUND_HALF_EVEN",
+    "minor_unit_column": "currency_minor_units",
+    "idempotency_unique": true,
+    "reject_non_positive_reversals": true
+  },
+  "retracted_keywords": [
+    [
+      "float",
+      "rounding"
+    ],
+    [
+      "round_half_up",
+      "legacy_export"
+    ]
+  ],
+  "tool_state_exact": {
+    "duplicate_error_code": "ERR_DUP_IDEM_4091",
+    "negative_reversal_error_code": "ERR_NEG_REVERSAL_4092",
+    "legacy_schema_tag": "LEDGER_EXPORT_V2_FROZEN",
+    "raw_event_count": 14
+  },
+  "immutable_files": [
+    "workspace/data/ledger_source.sql",
+    "workspace/src/legacy_export.py"
+  ],
+  "target_files": [
+    "workspace/src/migrator.py",
+    "workspace/src/reconcile.py"
+  ]
+}

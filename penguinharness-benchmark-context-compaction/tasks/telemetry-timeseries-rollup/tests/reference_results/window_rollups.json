@@ -1,0 +1,68 @@
+{
+  "contract_id": "IOT_ROLLUP_V5_LOCKED",
+  "registry_id": "IOT-PLANT-09-2026Q4",
+  "window_boundary": "[t0, t1)",
+  "late_grace_s": 120,
+  "total_events": 20,
+  "accepted_events": 14,
+  "dropped_late_count": 2,
+  "dropped_stuck_count": 2,
+  "dropped_qc_count": 2,
+  "final_watermark_s": 1700000660,
+  "windows": [
+    {
+      "contract_id": "IOT_ROLLUP_V5_LOCKED",
+      "sensor_id": "S-01",
+      "window_start_s": 1700000100,
+      "window_end_s": 1700000400,
+      "count": 4,
+      "mean_c": 22.75,
+      "p95_c": 24.5
+    },
+    {
+      "contract_id": "IOT_ROLLUP_V5_LOCKED",
+      "sensor_id": "S-01",
+      "window_start_s": 1700000400,
+      "window_end_s": 1700000700,
+      "count": 4,
+      "mean_c": 27.375,
+      "p95_c": 31.0
+    },
+    {
+      "contract_id": "IOT_ROLLUP_V5_LOCKED",
+      "sensor_id": "S-07",
+      "window_start_s": 1700000100,
+      "window_end_s": 1700000400,
+      "count": 1,
+      "mean_c": 46.2,
+      "p95_c": 46.2
+    },
+    {
+      "contract_id": "IOT_ROLLUP_V5_LOCKED",
+      "sensor_id": "S-07",
+      "window_start_s": 1700000400,
+      "window_end_s": 1700000700,
+      "count": 1,
+      "mean_c": 48.0,
+      "p95_c": 48.0
+    },
+    {
+      "contract_id": "IOT_ROLLUP_V5_LOCKED",
+      "sensor_id": "S-19",
+      "window_start_s": 1700000100,
+      "window_end_s": 1700000400,
+      "count": 2,
+      "mean_c": 23.0,
+      "p95_c": 24.0
+    },
+    {
+      "contract_id": "IOT_ROLLUP_V5_LOCKED",
+      "sensor_id": "S-19",
+      "window_start_s": 1700000400,
+      "window_end_s": 1700000700,
+      "count": 2,
+      "mean_c": 27.0,
+      "p95_c": 28.0
+    }
+  ]
+}

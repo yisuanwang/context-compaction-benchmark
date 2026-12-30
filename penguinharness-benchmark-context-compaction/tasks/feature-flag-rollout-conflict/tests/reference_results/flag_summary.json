@@ -1,0 +1,20 @@
+{
+  "schema_version": "FLAG_AUDIT_V2_FROZEN",
+  "config_version": "FLAG-CFG-2026-11B",
+  "canary_key_format": "{tenant_id}:{flag}:{user_id}",
+  "precedence_order": [
+    "EMERGENCY_KILL",
+    "TENANT_OVERRIDE",
+    "SEGMENT_RULE",
+    "DEFAULT_ROLLOUT"
+  ],
+  "total_requests": 12,
+  "enabled_count": 4,
+  "disabled_count": 8,
+  "reason_counts": {
+    "DEFAULT_ROLLOUT": 6,
+    "EMERGENCY_KILL": 1,
+    "SEGMENT_RULE": 3,
+    "TENANT_OVERRIDE": 2
+  }
+}

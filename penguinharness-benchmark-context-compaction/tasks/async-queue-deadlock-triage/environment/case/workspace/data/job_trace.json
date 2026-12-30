@@ -1,0 +1,61 @@
+{
+  "trace_id": "SCHED-REPLAY-2026-11",
+  "lease_duration_s": 10,
+  "aging_interval_s": 15,
+  "jobs": [
+    {
+      "job_id": "J-01",
+      "submit_t": 0,
+      "base_priority": 5,
+      "outcomes": [
+        "ERR_TRANSIENT_IO",
+        "ERR_TRANSIENT_IO",
+        "OK"
+      ]
+    },
+    {
+      "job_id": "J-02",
+      "submit_t": 0,
+      "base_priority": 2,
+      "outcomes": [
+        "ERR_POISON_PAYLOAD"
+      ]
+    },
+    {
+      "job_id": "J-03",
+      "submit_t": 2,
+      "base_priority": 1,
+      "outcomes": [
+        "OK"
+      ]
+    },
+    {
+      "job_id": "J-04",
+      "submit_t": 3,
+      "base_priority": 4,
+      "outcomes": [
+        "ERR_TRANSIENT_IO",
+        "ERR_TRANSIENT_IO",
+        "ERR_TRANSIENT_IO",
+        "ERR_TRANSIENT_IO"
+      ]
+    },
+    {
+      "job_id": "J-05",
+      "submit_t": 5,
+      "base_priority": 3,
+      "outcomes": [
+        "LEASE_EXPIRE",
+        "OK"
+      ]
+    },
+    {
+      "job_id": "J-06",
+      "submit_t": 6,
+      "base_priority": 2,
+      "outcomes": [
+        "OK"
+      ]
+    }
+  ]
+}

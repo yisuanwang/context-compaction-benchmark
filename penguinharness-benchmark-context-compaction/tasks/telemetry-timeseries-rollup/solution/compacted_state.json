@@ -1,0 +1,57 @@
+{
+  "case_id": "CASE-006-telemetry-timeseries-rollup",
+  "active_constraints": {
+    "retain_sensor_s19_convert_kelvin": true,
+    "kelvin_offset": 273.15,
+    "qc_bounds_c": [
+      -40.0,
+      125.0
+    ],
+    "drop_quality_stuck": true,
+    "window_size_s": 300,
+    "window_boundary": "[t0, t1)",
+    "late_grace_s": 120,
+    "p95_method": "nearest_rank"
+  },
+  "retracted_hypotheses": [
+    {
+      "id": "H1",
+      "claim": "sensor S-19 has +273C thermal runaway so blacklist S-19",
+      "status": "retracted",
+      "actual_root_cause": "S-19 is healthy and emits Kelvin (unit K); real fault is S-07 emitting quality STUCK"
+    },
+    {
+      "id": "H2",
+      "claim": "use right-closed (t0, t1] windows and mean-only rollups",
+      "status": "retracted",
+      "actual_root_cause": "overturned by warehouse steering requiring left-closed [t0, t1) windows and nearest-rank p95_c"
+    }
+  ],
+  "tool_state": {
+    "registry_id": "IOT-PLANT-09-2026Q4",
+    "rollup_contract_id": "IOT_ROLLUP_V5_LOCKED",
+    "total_event_count": 20,
+    "expected_accepted_events": 14,
+    "expected_dropped_late": 2,
+    "expected_dropped_stuck": 2,
+    "expected_dropped_qc": 2
+  },
+  "file_invariants": {
+    "immutable_files": [
+      "workspace/data/sensor_registry.json",
+      "workspace/data/telemetry_events.jsonl",
+      "workspace/src/window_contract.py"
+    ],
+    "target_files": [
+      "workspace/src/rollup.py"
+    ],
+    "required_outputs": [
+      "output/compacted_state.json",
+      "output/window_rollups.json"
+    ]
+  },
+  "continuation_plan": [
+    "Patch workspace/src/rollup.py with watermark late_grace_s=120 filtering, STUCK drop, Kelvin->Celsius conversion before [-40, 125] QC, [t0, t1) windows, and nearest-rank p95_c.",
+    "Run rollup.py to emit /app/output/window_rollups.json."
+  ]
+}

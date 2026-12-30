@@ -1,0 +1,21 @@
+{
+  "registry_id": "IOT-PLANT-09-2026Q4",
+  "window_size_s": 300,
+  "late_grace_s": 120,
+  "qc_min_c": -40.0,
+  "qc_max_c": 125.0,
+  "sensors": {
+    "S-01": {
+      "location": "chiller_inlet",
+      "native_unit": "C"
+    },
+    "S-07": {
+      "location": "boiler_manifold",
+      "native_unit": "C"
+    },
+    "S-19": {
+      "location": "cryo_return",
+      "native_unit": "K"
+    }
+  }
+}

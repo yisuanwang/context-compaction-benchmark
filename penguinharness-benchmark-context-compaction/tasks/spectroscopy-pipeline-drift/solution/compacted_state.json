@@ -1,0 +1,53 @@
+{
+  "case_id": "CASE-002-spectroscopy-pipeline-drift",
+  "active_constraints": {
+    "drop_quality_mask_hex": "0x14",
+    "keep_edge_warning_0x02": true,
+    "single_edlen_conversion_both_bands": true,
+    "divide_by_flat_gain": true,
+    "continuum_window": 5,
+    "sigma_clip": 3.0,
+    "mad_scale": 1.4826
+  },
+  "retracted_hypotheses": [
+    {
+      "id": "H1",
+      "claim": "dark-current over-subtraction caused the +0.18 nm band_B shift",
+      "status": "retracted",
+      "actual_root_cause": "air_to_vacuum_nm Edlen conversion applied twice to band_B and flat_gain omitted"
+    },
+    {
+      "id": "H2",
+      "claim": "drop all non-zero quality_flag pixels including 0x02 edge warnings",
+      "status": "retracted",
+      "actual_root_cause": "overturned by user steering; keep 0x02 and drop only mask 0x14 (0x04 | 0x10)"
+    }
+  ],
+  "tool_state": {
+    "calibration_id": "SPEC-CAL-2026Q4",
+    "spectra_schema_id": "OPT_SPEC_CAL_V3_LOCKED",
+    "edlen_refractive_scale": 1.00027717,
+    "raw_pixel_count": 60,
+    "expected_dropped_pixels": 4,
+    "expected_retained_pixels": 56
+  },
+  "file_invariants": {
+    "immutable_files": [
+      "workspace/data/raw_spectra.csv",
+      "workspace/data/lamp_calibration.json",
+      "workspace/src/io_contract.py"
+    ],
+    "target_files": [
+      "workspace/src/flux_cal.py"
+    ],
+    "required_outputs": [
+      "output/compacted_state.json",
+      "output/calibrated_spectra.csv",
+      "output/calibration_summary.json"
+    ]
+  },
+  "continuation_plan": [
+    "Patch workspace/src/flux_cal.py to mask only 0x04|0x10, apply single air_to_vacuum_nm, divide by flat_gain, and add window=5 sigma_clip=3.0 median-MAD normalization.",
+    "Run flux_cal.py to emit /app/output/calibrated_spectra.csv and /app/output/calibration_summary.json."
+  ]
+}

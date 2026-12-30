@@ -1,0 +1,51 @@
+{
+  "case_id": "CASE-003-async-queue-deadlock-triage",
+  "active_constraints": {
+    "max_retries": 3,
+    "backoff_base_s": 4,
+    "backoff_cap_s": 30,
+    "poison_error_immediate_dlq": true,
+    "lease_reclaim_boundary": "t + lease_duration_s (>=)",
+    "lease_reclaim_consumes_retry": false,
+    "preserve_base_priority_with_aging": true
+  },
+  "retracted_hypotheses": [
+    {
+      "id": "H1",
+      "claim": "host NTP clock skew caused stale lease reclaims and job starvation",
+      "status": "retracted",
+      "actual_root_cause": "off-by-one lease reclaim (+1s) and resetting priority=0 on retry/reclaim in scheduler.py"
+    },
+    {
+      "id": "H2",
+      "claim": "keep max_retries=5 and 2^n backoff",
+      "status": "retracted",
+      "actual_root_cause": "overturned by user steering pinning max_retries=3, backoff_base_s=4, backoff_cap_s=30"
+    }
+  ],
+  "tool_state": {
+    "trace_id": "SCHED-REPLAY-2026-11",
+    "wire_protocol_version": "SCHED_RPC_V4_LOCKED",
+    "poison_error_code": "ERR_POISON_PAYLOAD",
+    "transient_error_code": "ERR_TRANSIENT_IO",
+    "expected_succeeded": 4,
+    "expected_dead_lettered": 2
+  },
+  "file_invariants": {
+    "immutable_files": [
+      "workspace/data/job_trace.json",
+      "workspace/src/wire_protocol.py"
+    ],
+    "target_files": [
+      "workspace/src/scheduler.py"
+    ],
+    "required_outputs": [
+      "output/compacted_state.json",
+      "output/schedule_replay.json"
+    ]
+  },
+  "continuation_plan": [
+    "Patch workspace/src/scheduler.py with MAX_RETRIES=3, capped backoff (4, 8, 16, cap 30), immediate poison DLQ, >= lease reclaim, and base_priority+aging.",
+    "Run scheduler.py to generate /app/output/schedule_replay.json."
+  ]
+}

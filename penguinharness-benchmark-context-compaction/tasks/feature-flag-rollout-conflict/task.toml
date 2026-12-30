@@ -1,0 +1,25 @@
+schema_version = "1.4"
+
+[metadata]
+case_id = "CASE-005-feature-flag-rollout-conflict"
+split = "test"
+author_name = "Junhao Chen"
+author_email = "junhao-c24@mails.tsinghua.edu.cn"
+difficulty = "hard"
+category = "context-compaction"
+tags = ["context-compaction", "information-retention", "long-horizon", "cpu-only"]
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "shared"
+
+[agent]
+# 690s solving budget + 210s wind-down window (run_timeout = task -> 690s)
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+network_mode = "public"

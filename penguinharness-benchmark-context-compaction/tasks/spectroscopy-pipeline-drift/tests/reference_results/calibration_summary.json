@@ -1,0 +1,27 @@
+{
+  "schema_id": "OPT_SPEC_CAL_V3_LOCKED",
+  "calibration_id": "SPEC-CAL-2026Q4",
+  "drop_quality_mask_hex": "0x14",
+  "keep_edge_warning_flag": true,
+  "continuum_window": 5,
+  "sigma_clip": 3.0,
+  "retained_pixels": 56,
+  "dropped_pixels": 4,
+  "edge_warning_retained": 4,
+  "band_stats": {
+    "band_A": {
+      "retained_pixels": 28,
+      "wave_vac_min_nm": 420.128415,
+      "wave_vac_max_nm": 521.656547,
+      "median_flux_cal": 1.2426048e-15,
+      "mean_flux_norm": 0.99973196
+    },
+    "band_B": {
+      "retained_pixels": 28,
+      "wave_vac_min_nm": 610.151069,
+      "wave_vac_max_nm": 726.18322,
+      "median_flux_cal": 1.0098513e-15,
+      "mean_flux_norm": 1.00069557
+    }
+  }
+}
